@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#071611" />
+  <title>World Cup Pulse 2026</title>
+  <link rel="preconnect" href="https://site.api.espn.com" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .stats{grid-template-columns:repeat(5,1fr)}
+    .score-pick{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;gap:10px}.score-pick span,.score-pick small{font-size:9px;color:var(--muted);letter-spacing:1px}.score-pick strong{font-size:24px;color:var(--lime);letter-spacing:2px;white-space:nowrap}
+    .model-note{margin:-45px 0 75px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(200,255,61,.08),transparent);padding:18px 22px;display:flex;gap:20px;align-items:center;color:var(--muted);font-size:11px;line-height:1.6}.model-note b{color:var(--lime);font-size:10px;letter-spacing:1.5px;white-space:nowrap}
+    .day-tabs{display:flex;gap:8px;margin:0 0 14px}.day-btn{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 13px;border-radius:999px;font-size:10px;font-weight:800;cursor:pointer}.day-btn.active{border-color:var(--lime);color:var(--lime);background:rgba(200,255,61,.07)}
+    .factors{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}.factor{font-size:8px;letter-spacing:.5px;color:var(--muted);border:1px solid var(--line);padding:4px 6px;border-radius:3px}.factor b{color:var(--text)}
+    @media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.model-note{align-items:flex-start;flex-direction:column;gap:7px}}
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">W</span><span>WORLD CUP <b>PULSE</b></span></a>
+    <div class="live-pill"><span class="pulse"></span><span id="liveText">ĐANG ĐỒNG BỘ</span></div>
+    <button id="refreshBtn" class="icon-btn" aria-label="Làm mới">↻</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">FIFA WORLD CUP 2026 • LIVE INTELLIGENCE</p>
+        <h1>Mọi trận đấu.<br><em>Một nhịp đập.</em></h1>
+        <p class="intro">Tỷ số trực tiếp và xác suất chiến thắng được cập nhật tự động từ dữ liệu trận đấu.</p>
+      </div>
+      <div class="orb-wrap" aria-hidden="true"><div class="orb"><span>26</span></div></div>
+    </section>
+
+    <section class="stats" aria-label="Thống kê">
+      <div><small>TRẬN HÔM NAY</small><strong id="todayCount">—</strong></div>
+      <div><small>ĐANG DIỄN RA</small><strong id="liveCount" class="lime">—</strong></div>
+      <div><small>BÀN THẮNG</small><strong id="goalsCount">—</strong></div>
+      <div><small>TRẬN ĐÃ HỌC</small><strong id="learnedCount" class="lime">0</strong></div>
+      <div><small>LẦN CẬP NHẬT</small><strong id="updatedAt" class="time">—</strong></div>
+    </section>
+
+    <section class="toolbar">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-filter="all">Tất cả</button>
+        <button class="tab" data-filter="live">Trực tiếp</button>
+        <button class="tab" data-filter="upcoming">Sắp đấu</button>
+        <button class="tab" data-filter="finished">Kết thúc</button>
+      </div>
+      <label class="search"><span>⌕</span><input id="searchInput" placeholder="Tìm đội tuyển..." /></label>
+    </section>
+
+    <div class="day-tabs" aria-label="Chọn ngày">
+      <button class="day-btn active" data-day="all">7 ngày tới</button>
+      <button class="day-btn" data-day="today">Hôm nay</button>
+      <button class="day-btn" data-day="tomorrow">Ngày mai</button>
+    </div>
+
+    <section>
+      <div class="section-head"><div><p class="eyebrow">MATCH CENTER</p><h2>Lịch đấu & dự đoán</h2></div><span id="sourceBadge" class="source">● LIVE DATA</span></div>
+      <div id="matches" class="matches" aria-live="polite"></div>
+      <div id="empty" class="empty" hidden>Không tìm thấy trận đấu phù hợp.</div>
+      <div class="model-note"><b>🧠 AI ENSEMBLE</b><span>Elo + phong độ 5 trận + hiệu số bàn thắng + lịch sử đối đầu + diễn biến trực tiếp + bộ nhớ sai số. Dự đoán trước trận được lưu để tự hiệu chỉnh sau khi có kết quả.</span></div>
+    </section>
+  </main>
+
+  <footer><span>WORLD CUP PULSE 2026</span><p>Dự đoán mang tính tham khảo, không phải lời khuyên cá cược.</p></footer>
+  <script src="app.js"></script>
+</body>
+</html>
