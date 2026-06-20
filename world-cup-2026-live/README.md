@@ -14,7 +14,8 @@ Sau đó mở `http://localhost:8080`.
 
 ## Realtime và dự đoán
 
-- Dữ liệu trận đấu được lấy từ ESPN scoreboard cho 7 ngày tới và tự làm mới mỗi 30 giây.
+- Dữ liệu trận đấu dùng cửa sổ tự trượt 3 ngày trước + 7 ngày tới và tự làm mới mỗi 30 giây, nên qua ngày mới không cần sửa code.
+- Trận kết thúc hiển thị đồng thời dự đoán đã lưu và kết quả chung cuộc để đối chiếu. Trận cũ chưa từng được dự đoán sẽ hiện dấu `—`, tránh giả mạo dự đoán hồi tố.
 - Khi nguồn ngoài lỗi, giao diện tự chuyển sang dữ liệu dự phòng và hiện nhãn rõ ràng.
 - Xác suất dùng mô hình Elo đơn giản, điều chỉnh thêm tỷ số và thời gian khi trận đang diễn ra.
 - Dự đoán cả tỷ số và expected goals (xG mô phỏng).
