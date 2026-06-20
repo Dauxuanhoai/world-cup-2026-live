@@ -13,6 +13,7 @@
     .model-note{margin:-45px 0 75px;border:1px solid var(--line);background:linear-gradient(90deg,rgba(200,255,61,.08),transparent);padding:18px 22px;display:flex;gap:20px;align-items:center;color:var(--muted);font-size:11px;line-height:1.6}.model-note b{color:var(--lime);font-size:10px;letter-spacing:1.5px;white-space:nowrap}
     .day-tabs{display:flex;gap:8px;margin:0 0 14px}.day-btn{border:1px solid var(--line);background:transparent;color:var(--muted);padding:8px 13px;border-radius:999px;font-size:10px;font-weight:800;cursor:pointer}.day-btn.active{border-color:var(--lime);color:var(--lime);background:rgba(200,255,61,.07)}
     .factors{display:flex;gap:5px;flex-wrap:wrap;margin-top:11px}.factor{font-size:8px;letter-spacing:.5px;color:var(--muted);border:1px solid var(--line);padding:4px 6px;border-radius:3px}.factor b{color:var(--text)}
+    .final-compare{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:0 0 13px;padding:10px;background:rgba(255,255,255,.025);border:1px solid var(--line)}.final-compare>div{display:grid;gap:3px}.final-compare>div:last-child{text-align:right}.final-compare span{font-size:8px;color:var(--muted);letter-spacing:1px}.final-compare strong{font-size:20px}.final-compare .actual{color:var(--lime)}.final-compare i{font-style:normal;color:var(--muted);font-size:10px}
     @media(max-width:800px){.stats{grid-template-columns:1fr 1fr}.model-note{align-items:flex-start;flex-direction:column;gap:7px}}
   </style>
 </head>
@@ -44,10 +45,10 @@
 
     <section class="toolbar">
       <div class="tabs" role="tablist">
-        <button class="tab active" data-filter="all">Tất cả</button>
-        <button class="tab" data-filter="live">Trực tiếp</button>
-        <button class="tab" data-filter="upcoming">Sắp đấu</button>
-        <button class="tab" data-filter="finished">Kết thúc</button>
+        <button class="tab active" data-filter="all" data-label="Tất cả">Tất cả</button>
+        <button class="tab" data-filter="live" data-label="Trực tiếp">Trực tiếp</button>
+        <button class="tab" data-filter="upcoming" data-label="Sắp đấu">Sắp đấu</button>
+        <button class="tab" data-filter="finished" data-label="Kết thúc">Kết thúc</button>
       </div>
       <label class="search"><span>⌕</span><input id="searchInput" placeholder="Tìm đội tuyển..." /></label>
     </section>
